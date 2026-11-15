@@ -35,6 +35,21 @@ module.exports = async function handler(req, res) {
   const imageUrls = Array.isArray(req.body.imageUrls) ? req.body.imageUrls.filter(Boolean).slice(0, 10) : null;
   const altText = req.body.altText || null;
   const altTexts = Array.isArray(req.body.altTexts) ? req.body.altTexts : null; // per-slide alt text for carousels
+  // A carousel in the order the composer shows it, photos and videos mixed.
+  // Instagram takes up to 10, and a video inside a carousel stays a normal post
+  // rather than becoming a Reel — which is the only way to put a video on the
+  // grid without it being a Reel.
+  const carouselItems = Array.isArray(req.body.carouselItems)
+    ? req.body.carouselItems.filter(i => i && i.url).slice(0, 10)
+    : null;
+  // A scheduled carousel arrives as a plain list of URLs, so the type is read from
+  // the file extension as well as from what the composer said.
+  const isVideoUrl = (u) => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(String(u || ''));
+  const orderedItems = (carouselItems && carouselItems.length > 1)
+    ? carouselItems.map((i, idx) => ({ url: i.url, type: (i.type === 'video' || isVideoUrl(i.url)) ? 'video' : 'image', alt: i.alt || (altTexts || [])[idx] || '' }))
+    : ((imageUrls && imageUrls.length > 1)
+        ? imageUrls.map((u, idx) => ({ url: u, type: isVideoUrl(u) ? 'video' : 'image', alt: (altTexts || [])[idx] || '' }))
+        : null);
   const firstComment = req.body.firstComment || null;
   const coverUrl = req.body.coverUrl || null; // optional custom cover for Reels
   const igFormat = (req.body.igFormat || 'feed').toLowerCase(); // feed | reel | story
@@ -67,14 +82,18 @@ module.exports = async function handler(req, res) {
     if (platform === 'ig') {
       let creationId;
 
-      if (imageUrls && imageUrls.length > 1) {
+      if (orderedItems) {
         // CAROUSEL: child containers -> parent container (each child keeps its own alt text)
         const childIds = [];
-        for (let idx = 0; idx < imageUrls.length; idx++) {
-          const childBody = { image_url: imageUrls[idx], is_carousel_item: true, access_token: accessToken };
-          if (altTexts && altTexts[idx]) childBody.alt_text = altTexts[idx];
+        for (const item of orderedItems) {
+          const isVideoItem = item.type === 'video';
+          const childBody = { is_carousel_item: true, access_token: accessToken };
+          if (isVideoItem) { childBody.video_url = item.url; childBody.media_type = 'VIDEO'; }
+          else { childBody.image_url = item.url; if (item.alt) childBody.alt_text = item.alt; }
           const c = await post(`${igBase}/${accountId}/media`, childBody);
           if (c.error) return res.status(400).json({ error: c.error.message });
+          // A video child has to finish encoding before the parent can use it.
+          if (isVideoItem) await waitReady(c.id, 40);
           childIds.push(c.id);
         }
         const parent = await post(`${igBase}/${accountId}/media`, { media_type: 'CAROUSEL', children: childIds, caption, access_token: accessToken, ...(locationId ? { location_id: locationId } : {}) });
@@ -124,13 +143,19 @@ module.exports = async function handler(req, res) {
 
     } else if (platform === 'fb') {
       let result;
+      // Facebook has no photo+video carousel through the API. Rather than quietly
+      // dropping the videos, say so and let the person decide.
+      if (orderedItems && orderedItems.some(i => i.type === 'video')) {
+        return res.status(400).json({ error: 'Facebook cannot post a carousel that mixes photos and video. Post the video on its own for Facebook, or keep this carousel to photos.' });
+      }
+      const fbPhotos = orderedItems ? orderedItems.map(i => ({ url: i.url, alt: i.alt || '' })) : null;
 
-      if (imageUrls && imageUrls.length > 1) {
+      if (fbPhotos) {
         // FB multi-photo: upload each unpublished, then a feed post that attaches them
         const mediaFbids = [];
-        for (let idx = 0; idx < imageUrls.length; idx++) {
-          const photoBody = { url: imageUrls[idx], published: false, access_token: accessToken };
-          if (altTexts && altTexts[idx]) photoBody.alt_text_custom = altTexts[idx];
+        for (const photo of fbPhotos) {
+          const photoBody = { url: photo.url, published: false, access_token: accessToken };
+          if (photo.alt) photoBody.alt_text_custom = photo.alt;
           const ph = await post(`https://graph.facebook.com/v19.0/${accountId}/photos`, photoBody);
           if (ph.error) return res.status(400).json({ error: ph.error.message });
           mediaFbids.push({ media_fbid: ph.id });
@@ -167,7 +192,8 @@ module.exports = async function handler(req, res) {
         'X-Restli-Protocol-Version': '2.0.0',
         'LinkedIn-Version': version,
       };
-      const singleImg = imageUrl || (imageUrls && imageUrls[0]) || null;
+      // LinkedIn posts one image. From a carousel, take its first photo.
+      const singleImg = imageUrl || (imageUrls && imageUrls[0]) || (orderedItems && (orderedItems.find(i => i.type === 'image') || {}).url) || null;
       let mediaContent = null;
 
       if (singleImg) {
@@ -206,7 +232,8 @@ module.exports = async function handler(req, res) {
       // TikTok — Content Posting API (video). Uploads the file bytes directly (FILE_UPLOAD) so it
       // works no matter where the video is hosted (no domain verification needed). Posts are
       // Posts default to PUBLIC_TO_EVERYONE (the app is approved). Override with TIKTOK_PRIVACY env var if needed.
-      const ttVideo = videoUrl || null;
+      // TikTok posts the video. From a carousel, take its first video.
+      const ttVideo = videoUrl || (orderedItems && (orderedItems.find(i => i.type === 'video') || {}).url) || null;
       if (!ttVideo) return res.status(400).json({ error: 'TikTok needs a video to post.' });
       // TikTok requires querying the creator's allowed settings before a direct post; posting with a
       // privacy level the creator doesn't allow triggers the "review our integration guidelines" error.
@@ -286,7 +313,8 @@ module.exports = async function handler(req, res) {
     } else if (platform === 'yt') {
       // YouTube — upload a video via the Data API v3 (resumable upload). Google access tokens
       // expire in ~1h, so refresh first with the stored refresh token, then init + PUT the bytes.
-      const ytVideo = videoUrl || null;
+      // YouTube posts the video. From a carousel, take its first video.
+      const ytVideo = videoUrl || (orderedItems && (orderedItems.find(i => i.type === 'video') || {}).url) || null;
       if (!ytVideo) return res.status(400).json({ error: 'YouTube needs a video to post.' });
       let ytToken = accessToken;
       const rt = req.body.refreshToken || null;

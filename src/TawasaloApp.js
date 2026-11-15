@@ -8509,7 +8509,8 @@ function PublisherPage() {
   const effPreviewPlat = selPlats[0] || "ig";
   const images = media.filter(m => m.type === 'image' && m.url);
   const video = media.find(m => m.type === 'video' && m.url);
-  const detected = video ? (igFormat === 'story' ? 'Story' : 'Reel / Video') : images.length > 1 ? ('Carousel · ' + images.length + ' images') : images.length === 1 ? 'Single photo' : null;
+  const slideCount = media.filter(m => m.url).length;
+  const detected = slideCount > 1 ? ('Carousel · ' + slideCount + (video ? ' slides' : ' images')) : video ? (igFormat === 'story' ? 'Story' : 'Reel / Video') : images.length === 1 ? 'Single photo' : null;
 
   // Downscale + compress big images in the browser before upload, so a large phone
   // photo never trips Supabase's per-file storage limit. Returns a Blob (or the original).
@@ -8544,19 +8545,21 @@ function PublisherPage() {
       const isImage = file.type.startsWith('image/');
       if (!isVideo && !isImage) { setMediaWarning('Only images or videos are supported.'); continue; }
       if (isVideo && file.size / 1024 / 1024 > 100) { setMediaWarning('Video exceeds the 100MB limit — try a shorter or more compressed clip.'); continue; }
-      if (isVideo) setMedia([]);
-      if (isImage && video) { setMediaWarning('Remove the video first to add images.'); continue; }
-      if (isImage && images.length >= 10) { setMediaWarning('Up to 10 images in a carousel.'); break; }
+      // One video on its own is a Reel. A video alongside other media is a
+      // carousel slide — Instagram takes up to 10 photos and videos mixed, and a
+      // video inside a carousel stays a normal post instead of becoming a Reel.
+      if (media.length >= 10) { setMediaWarning('Up to 10 photos or videos in a carousel.'); break; }
+      if (media.length >= 1) setIgFormat('feed');   // a second item makes it a carousel, not a Reel or Story
       const id = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
       if (isDesignSample) {
         const url = URL.createObjectURL(file);
         previewObjectUrls.current.push(url);
         const localMedia = { id, name:file.name, type:isVideo?'video':'image', url, uploading:false };
-        setMedia(prev => isVideo ? [localMedia] : [...prev, localMedia]);
+        setMedia(prev => [...prev, localMedia]);
         continue;
       }
       const item = { id, name: file.name, type: isVideo ? 'video' : 'image', url: null, uploading: true };
-      setMedia(prev => isVideo ? [item] : [...prev, item]);
+      setMedia(prev => [...prev, item]);
       try {
         const blob = isImage ? await compressImage(file) : file;
         const { data: { user } } = await supabase.auth.getUser();
@@ -8824,6 +8827,10 @@ function PublisherPage() {
     if (watermark && selClient?.logo && imgs.length) { try { imgs = await Promise.all(imgs.map(u => applyWatermark(u))); } catch (e) { /* keep originals */ } }
     const imgAlts = images.map(m => (m.alt || "").trim());
     const slideCaps = images.map(m => (m.cap || "").trim());
+    // Everything on the board, in the order it was added. Two or more items is a
+    // carousel — photos and videos together — and a lone video is still a Reel.
+    const carouselItems = media.filter(m => m.url).map((m, i) => ({ url: m.type === 'image' ? (imgs[images.findIndex(x => x.id === m.id)] || m.url) : m.url, type: m.type === 'video' ? 'video' : 'image', alt: (m.alt || '').trim() }));
+    const isCarousel = carouselItems.length > 1;
     const effCaption = multiCap ? (slideCaps.find(c => c) || caption) : caption;   // slide 1 caption becomes the post caption
     const out = [];
     for (const accId of selectedAccounts) {
@@ -8845,13 +8852,16 @@ function PublisherPage() {
           else if (repeatType === "weekly") d.setDate(d.getDate() + n * 7);
           else if (repeatType === "monthly") d.setMonth(d.getMonth() + n);
           const srow = { client_id: realClientId, platform: acc.platform, account_id: acc.account_id, caption: effCaption, image_url: imgs[0] || video?.url || null, thumb_url: images[0]?.thumbUrl || null, status: 'scheduled', scheduled_at: d.toISOString() };
-          if (acc.platform === 'ig') srow.post_type = igFormat === 'story' ? 'Story' : igFormat === 'reel' ? 'Reel' : (imgs.length > 1 ? 'Carousel' : 'Single');
+          if (acc.platform === 'ig') srow.post_type = isCarousel ? 'Carousel' : igFormat === 'story' ? 'Story' : igFormat === 'reel' ? 'Reel' : 'Single';
           // The Reel cover was picked in the composer but never stored, so a
           // scheduled Reel always published with Instagram's own first frame.
           if (video?.cover) srow.cover_url = video.cover;
           if (postLabel) srow.label = postLabel;
           if (firstComment) srow.first_comment = firstComment;
-          if (imgs.length > 1) srow.image_urls = imgs;
+          // A scheduled carousel keeps its order, videos included; the publisher
+          // reads each item's type from its file extension when the time comes.
+          if (isCarousel) srow.image_urls = carouselItems.map(i => i.url);
+          else if (imgs.length > 1) srow.image_urls = imgs;
           if (multiCap) srow.slide_captions = slideCaps;
           if (imgAlts.some(a => a)) srow.alt_texts = imgAlts;
           if (apprTok) { srow.appr_token = apprTok; srow.appr_status = 'pending'; }
@@ -8862,7 +8872,7 @@ function PublisherPage() {
       } else {
         const res = await fetch('/api/meta-publish', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ platform: acc.platform, accountId: acc.account_id, accessToken: acc.access_token, refreshToken: acc.refresh_token || null, caption: effCaption,
-            imageUrl: imgs.length === 1 ? imgs[0] : null, imageUrls: imgs.length > 1 ? imgs : null, videoUrl: video?.url || null,
+            imageUrl: (!isCarousel && imgs.length === 1) ? imgs[0] : null, imageUrls: (!isCarousel && imgs.length > 1) ? imgs : null, carouselItems: isCarousel ? carouselItems : null, videoUrl: isCarousel ? null : (video?.url || null),
             altText: imgAlts[0] || null, altTexts: imgs.length > 1 ? imgAlts : null, slideCaptions: multiCap ? slideCaps : null, igFormat, firstComment: firstComment || null, coverUrl: video?.cover || null, userTags: (tagAccounts||"").split(",").join(" ").split(" ").map(x=>x.replace("@","").trim()).filter(Boolean), locationId: locId || null }) });
         let data; try { data = await res.json(); } catch (_) { data = { success:false, error: res.status>=500 ? 'The publishing service hit a server error (a large image or a timeout). Please try again in a moment.' : ('Publish service returned an unexpected response (HTTP '+res.status+').') }; }
         // Record the published post (with its live link) so it shows in history & reports.
@@ -9141,7 +9151,7 @@ function PublisherPage() {
                 ); })}
               </div>
             )}
-            {video && !video.uploading && (
+            {video && !video.uploading && slideCount <= 1 && (
               <button onClick={()=>setCoverModal(true)} style={{ marginTop:11, display:"inline-flex", alignItems:"center", gap:6, padding:"7px 13px", borderRadius:9, border:`1px solid ${th.border}`, background:th.card2, color:th.text2, fontSize:11.5, fontWeight:600, cursor:"pointer" }}><Image size={12}/>{video.cover ? L("Change cover","غيّر الغلاف") : L("Choose a cover","اختر غلافاً")}</button>
             )}
             {coverModal && video && <VideoCoverModal videoUrl={video.url} onPick={(u)=>{ setMedia(prev=>prev.map(m=>m.id===video.id?{...m,cover:u}:m)); setCoverModal(false); }} onClose={()=>setCoverModal(false)}/>}
