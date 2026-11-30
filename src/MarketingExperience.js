@@ -19,12 +19,14 @@ import * as faqPage from './mk/pages/faq';
 import * as contactPage from './mk/pages/contact';
 import * as privacyPage from './mk/pages/privacy';
 import * as termsPage from './mk/pages/terms';
+import * as pricingPage from './mk/pages/pricing';
 import * as notFoundPage from './mk/pages/notFound';
 
 const PAGES = {
   home: homePage,
   platform: platformPage,
   solutions: whoItsForPage,
+  pricing: pricingPage,
   about: aboutPage,
   security: securityPage,
   faq: faqPage,
@@ -42,6 +44,7 @@ const SITE_PATHS = {
   home: '/',
   platform: '/platform',
   solutions: '/who-its-for',
+  pricing: '/pricing',
   about: '/about',
   security: '/security',
   faq: '/faq',
@@ -53,15 +56,15 @@ const SITE_PAGES = Object.fromEntries(
   Object.entries(SITE_PATHS).map(([page, path]) => [path, page]),
 );
 
-// Pricing used to be a page of its own and is now a section of the homepage.
-// The old URL keeps working and lands on that section.
-const SECTION_PATHS = { '/pricing': { page: 'home', hash: '#price28' } };
+// Nothing lives only as a homepage anchor any more; every nav item is a page.
+const SECTION_PATHS = {};
 
 // The designed pages link to each other by filename.
 const FILE_PAGES = {
   'index.html': 'home',
   'platform.html': 'platform',
   'who-its-for.html': 'solutions',
+  'pricing.html': 'pricing',
   'about.html': 'about',
   'security.html': 'security',
   'faq.html': 'faq',
@@ -92,6 +95,10 @@ const SITE_META = {
   solutions: {
     title: 'Tawaslo for agencies, brands and local businesses',
     description: 'A focused social media workspace shaped for agencies, freelancers, brands, hospitality and service teams.',
+  },
+  pricing: {
+    title: 'Tawaslo Pricing | Start with 30 days free',
+    description: 'Clear Tawaslo plans for independent businesses, growing teams, agencies and white-label studios. Every plan starts with a 30-day trial.',
   },
   about: {
     title: 'About Tawaslo | Why we built it',
@@ -175,7 +182,6 @@ export default function MarketingExperience({
       ? window.location.hash.replace('#site-', '')
       : '';
     if (VALID.includes(legacy)) return { page: legacy, hash: '' };
-    if (legacy === 'pricing') return SECTION_PATHS['/pricing'];
     return { page: 'notfound', hash: '' };
   };
 
