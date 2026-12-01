@@ -131,8 +131,8 @@ export const css =
   + '4px;color:#FFB42B}\n.nfx2{inset-inline-end:6%;top:40px;width:140px;height:140px;color:rgba(103,85,217,.22)}\n.nfx3{inset-inline-end:16%;bottom:120px;width:18px;height:18px;color:#6'
   + '755D9;animation-delay:1s}\n.nfx4{inset-inline-start:16%;bottom:170px;width:34px;height:28px;color:#17182A;transform:rotate(-14deg)}\n.rtl .nfx4{transform:scaleX(-1) rotate(-14deg)}'
   + '\n@media (max-width:600px){.nfx2,.nfx4{display:none}.nf-acts{flex-direction:column;align-self:stretch;width:100%;max-width:360px}.r1 .nf-b1{justify-content:space-between}.r1 .nf-b2'
-  + '{justify-content:center}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12p'
-  + 'x}.r1 .fk{margin-top:16px;gap:14px}}';
+  + '{justify-content:center}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp('
+  + '30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

@@ -168,8 +168,8 @@ export const css =
   + 'background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:220% 100%;background-position:120% 0;transition:background-position .9s'
   + ' var(--ease);pointer-events:none}\n.fk-btn:hover::after{background-position:-20% 0}\n@media (max-width:980px){.ct-g{grid-template-columns:minmax(0,1fr)}.ct-side{grid-template-colum'
   + 'ns:repeat(3,minmax(0,1fr))}}\n@media (max-width:760px){.ct-side{grid-template-columns:minmax(0,1fr)}.cx2{display:none}}\n@media (max-width:600px){.ct-sb{flex-direction:column;align'
-  + '-items:stretch}.r1 .ct-btn{width:100%;min-width:0}.ct-pv{max-width:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,mi'
-  + 'n(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
+  + '-items:stretch}.r1 .ct-btn{width:100%;min-width:0}.ct-pv{max-width:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,mi'
+  + 'n(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

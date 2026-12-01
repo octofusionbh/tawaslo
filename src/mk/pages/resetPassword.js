@@ -214,7 +214,8 @@ export const css =
   + ';animation:skIn .6s .1s var(--pop) both}\n.np-big svg{width:32px;height:32px}\n.np-done .pg-lead,.np-exp .pg-lead{margin-top:10px}\n.r1 .np-go{gap:10px;margin-top:22px}\n.np-go i{d'
   + 'isplay:flex;width:15px;height:15px}\n.rtl .np-go i{transform:scaleX(-1)}\n.np-ec{background:#FFF3DB;color:#C98407}\n.np-ea{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}\n@m'
   + 'edia (max-width:600px){.np-ea{flex-direction:column;align-self:stretch;width:100%}.r1 .np-go{align-self:stretch;justify-content:center}}\n@media (max-height:780px){.r1 .au{padding-'
-  + 'top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
+  + 'top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{marg'
+  + 'in-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

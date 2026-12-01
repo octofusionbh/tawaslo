@@ -169,8 +169,8 @@ export const css =
   + 'i{grid-template-columns:auto 1fr;align-items:center;padding:16px}.lq-tw nav{grid-template-columns:minmax(0,1fr)}.lqx2{display:none}.lqx1{inset-inline-start:auto;inset-inline-end:6p'
   + 'x;top:20px}.lq-qa a{flex:1;justify-content:center}.r1 .lq-b1{justify-content:space-between}.lq-b2 span{overflow:hidden;text-overflow:ellipsis}}\n@media (max-width:600px){.lq-qa{fle'
   + 'x-direction:column}.lq-qa a{flex:none}}\n@media (max-width:360px){.lq-q{padding:24px 18px}.r1 .lq-b2{padding:0 14px;font-size:13.5px}}\n@media (prefers-reduced-motion:reduce){.lq-h'
-  + '1{animation:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .'
-  + 'fk{margin-top:16px;gap:14px}}';
+  + '1{animation:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,mi'
+  + 'n(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

@@ -871,6 +871,12 @@ export const baseCss =
   + 't}.pg-d,.chip em{clip-path:none}.wt{display:none !important}.ru,.end .sk,.cur4,.ag>span{opacity:1 !important;transform:none !important}.et h2 .eq path,.fx-h h2 .fu2 path{stroke-das'
   + 'hoffset:0}.rf,.idea,.lp span,.fx .sk,.cur5{opacity:1 !important;transform:none !important}.ftb i{display:none}.fpw .fp.pb,.pbl .pw-p,.fe,.tst,.rq,.fqx,.fqst,.rp{opacity:1 !importan'
   + 't}.svc path{stroke-dashoffset:0 !important}.rp{transform:none !important}.fqx1 path{stroke-dashoffset:0 !important}.fpw .fp.pb,.pbl .pw-p,.fe,.tst,.rq{transform:none !important}.kw'
-  + ' path,.fe path{stroke-dashoffset:0 !important}.apv .tt i u{transform:none !important}}\n.nw{white-space:nowrap}';
-
-export default baseCss;
+  + ' path,.fe path{stroke-dashoffset:0 !important}.apv .tt i u{transform:none !important}}\n.nw{white-space:nowrap}\n/* ---- window fit (last, so nothing overrides it) ---- */\n.r1.spg'
+  + '{box-sizing:border-box!important;display:flex!important;flex-direction:column!important}\n.r1.spg > main.pgm{flex:1 1 auto!important;min-height:0!important;display:flex!important;f'
+  + 'lex-direction:column!important}\n.r1 .au{flex:1 1 auto!important;min-height:0!important;overflow:clip!important}\n.r1 .sa{overflow:clip!important}\n.r1 .sa-card{padding:clamp(16px,'
+  + 'min(3.0vw,3.2vh),40px)!important}\n@media (max-height:1000px){.r1 .au{padding-top:10px!important;padding-bottom:12px!important}}\n@media (max-height:700px){.r1 .au{padding-top:4px!'
+  + 'important;padding-bottom:6px!important}.r1 .sa-card{padding:clamp(14px,min(2.8vw,2.4vh),40px)!important}.r1 .ftm-w{margin-top:4px!important}.r1 .sa-a .pg-lead{margin-top:6px!import'
+  + 'ant}.r1 .sa-a .fk-al{margin-top:12px!important}.r1 .sa-a .fk{margin-top:8px!important}.r1 .sa-a .si-new{margin-top:6px!important}.r1.rtl .sa-a .pg-h1{line-height:1.1!important}.r1.'
+  + 'rtl .sa-a .fk{margin-top:4px!important}}\n@media (max-height:700px){.r1 .sa-card{padding:clamp(12px,min(2.4vw,1.9vh),40px)!important}.r1 .sa-a .pg-h1{font-size:clamp(24px,min(4.2vw'
+  + ',4.4vh),74px)!important}.r1 .ftm-w{margin-top:0!important}.r1 .sa-a .fk{margin-top:6px!important}.r1 .sa-a .si-new{margin-top:4px!important}.r1.rtl .sa-a .pg-lead{line-height:1.25!'
+  + 'important}}';

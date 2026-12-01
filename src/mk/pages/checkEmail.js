@@ -189,8 +189,8 @@ export const css =
   + 'gn-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#087C6D}\n.ce-sent svg{width:18px;height:18px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#48DFBA'
   + ',#087C6D);color:#fff}\n.ce-sent.show{display:inline-flex;animation:fu .4s var(--ease) both}\n.ce-help{margin-top:6px}\n@media (max-width:600px){.ce-rs{flex-direction:column;align-i'
   + 'tems:stretch;width:100%}.ce-rs .fp-b2{width:100%}.ce-sent{justify-content:center}}\n@media (max-width:360px){.ce-apps{grid-template-columns:minmax(0,1fr)}.ce-st{padding:14px 12px}.'
-  + 'ce-st li{font-size:14px}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12p'
-  + 'x}.r1 .fk{margin-top:16px;gap:14px}}';
+  + 'ce-st li{font-size:14px}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp('
+  + '30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

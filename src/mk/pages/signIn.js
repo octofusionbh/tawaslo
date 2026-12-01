@@ -192,7 +192,8 @@ export const css =
   + 'ne-end:38px}.sa-ok{inset-inline-end:10px;width:22px;height:22px}.fk-ic input{padding-inline-end:12px}.r1 .fk-btn{font-size:14.5px;padding-inline-start:18px;gap:10px}.rtl.r1 .fk-btn'
   + '{padding-inline-start:18px;padding-inline-end:7px}.fk-pill span{height:40px;padding:0 12px;font-size:13px;gap:7px}}\n@media (hover:none){.sa-card{transform:none}}\n@media (prefers-'
   + 'reduced-motion:reduce){.sa-card,.sa-h,.si-f>*,.sa-k,.sa-o{animation:none!important;opacity:1}.sa-card{transform:none!important}}\n@media (max-height:780px){.r1 .au{padding-top:14px'
-  + ';padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
+  + ';padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:1'
+  + '6px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

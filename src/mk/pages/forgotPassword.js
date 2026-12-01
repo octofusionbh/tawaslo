@@ -183,8 +183,8 @@ export const css =
   + 'color:#17182A;box-shadow:inset 0 0 0 1.5px #E1E4EE}\n.r1 .fp-b1:hover,.r1 .fp-b2:not(:disabled):hover{transform:translateY(-2px)}\n.r1 .fp-b2:disabled{cursor:default;color:#8A8EA3}'
   + '\n.fp-b2 .fp-rs{display:none}\n.fp-b2:not(:disabled) .fp-rs{display:inline}\n.fp-b2:not(:disabled) .fp-rw{display:none}\n.fp-cd{font-variant-numeric:tabular-nums}\n.fp-tip{margin:1'
   + '8px 0 0;font-size:13.5px;line-height:1.55;color:#8A8EA3}\n@media (max-width:600px){.fp-acts{flex-direction:column;align-self:stretch;width:100%}.fp-acts a,.fp-acts button{justify-c'
-  + 'ontent:center}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{'
-  + 'margin-top:16px;gap:14px}}';
+  + 'ontent:center}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,min(5'
+  + '.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

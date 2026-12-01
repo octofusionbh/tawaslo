@@ -230,8 +230,8 @@ export const css =
   + ');border-radius:50%;animation:spin 60s linear infinite}\n.vx4::after{content:"";position:absolute;top:44px;right:44px;width:14px;height:14px;border-radius:50%;background:#FF7065;bo'
   + 'x-shadow:0 0 0 4px rgba(255,112,101,.2)}\n.vx6{z-index:5;inset-inline-end:166px;top:398px;width:30px;height:24px;color:#17182A;transform:scaleX(-1) rotate(-10deg)}\n.rtl .vx6{trans'
   + 'form:rotate(-10deg)}\n.au-cap .kw svg{left:-2%;bottom:-.3em;width:104%;height:.36em}\n.au-cap .kw path{stroke:#FF7065;stroke-width:5}\n@media (max-width:1300px){.vt{top:auto;bottom'
-  + ':150px;width:116px;height:116px}.vt b{font-size:30px}.vx6{display:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .pg-h1{font-size:clamp(30px,min'
-  + '(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
+  + ':150px;width:116px;height:116px}.vt b{font-size:30px}.vx6{display:none}}\n@media (max-height:780px){.r1 .au{padding-top:14px;padding-bottom:16px}.r1 .sa-card{padding:clamp(22px,min'
+  + '(4.0vw,4.4vh),48px)}.r1 .pg-h1{font-size:clamp(30px,min(5.4vw,6.2vh),74px)}.r1 .pg-lead{margin-top:12px}.r1 .fk{margin-top:16px;gap:14px}}';
 
 export const state = {"lang": "en", "menuOpen": false};
 

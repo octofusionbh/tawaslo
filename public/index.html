@@ -5,6 +5,19 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- First paint. Without this the browser paints its own canvas while the
+         stylesheets are still loading, which on a dark-mode machine is a black
+         screen before the page appears. The website is light; the signed-in
+         workspace is dark, so the stored session decides which one to show. -->
+    <style>html{background:#fff}</style>
+    <script>(function(){try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0&&localStorage.getItem(k)){
+          document.documentElement.style.background='#07090F';return;
+        }
+      }
+    }catch(e){}})();</script>
     <meta name="format-detection" content="telephone=no" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
